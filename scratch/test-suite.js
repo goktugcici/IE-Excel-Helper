@@ -143,7 +143,8 @@ MockElement.prototype.getContext = function() {
         translate: () => {},
         scale: () => {},
         rotate: () => {},
-        clip: () => {}
+        clip: () => {},
+        createLinearGradient: () => ({ addColorStop: () => {} })
     };
 };
 
@@ -197,6 +198,7 @@ loadModule('vsm-analyst.js', 'VsmAnalyst');
 loadModule('kaizen-a3.js', 'KaizenA3');
 loadModule('carbon-footprint.js', 'CarbonFootprint');
 loadModule('acceptance-sampling.js', 'AcceptanceSampling');
+loadModule('monte-carlo.js', 'MonteCarlo');
 
 // 3. Test Cases
 console.log('=== IE-EXCEL PRO v2.0 HESAPLAMA DOĞRULAMA TESTLERİ ===\n');
@@ -919,6 +921,54 @@ try {
         assert(true, "Örnekleme: OC Eğrisi Canvas çizimi hatasız çalıştı");
     } catch (e) {
         console.error('Kabul Örneklemesi Test hatası:', e);
+        failedTests++;
+    }
+
+    // === 19. MONTE CARLO SİMÜLASYONU TESTLERİ ===
+    try {
+        // Test randomTriangular distribution bounds
+        let allTriangularInBounds = true;
+        let triSum = 0;
+        const triN = 1000;
+        for (let i = 0; i < triN; i++) {
+            const v = MonteCarlo.randomTriangular(10, 15, 20);
+            if (v < 10 || v > 20) allTriangularInBounds = false;
+            triSum += v;
+        }
+        assert(allTriangularInBounds, "Monte Carlo: Üçgensel dağılım örnekleri min-max sınırları içinde");
+        const triMean = triSum / triN;
+        assert(Math.abs(triMean - 15) < 0.8, `Monte Carlo: Üçgensel dağılım ortalaması doğru: ${triMean.toFixed(2)} (Beklenen: ~15)`);
+
+        // Test randomNormal
+        let normSum = 0;
+        const normN = 1000;
+        for (let i = 0; i < normN; i++) {
+            normSum += MonteCarlo.randomNormal(100, 10);
+        }
+        const normMean = normSum / normN;
+        assert(Math.abs(normMean - 100) < 2.0, `Monte Carlo: Normal dağılım ortalaması doğru: ${normMean.toFixed(2)} (Beklenen: ~100)`);
+
+        // Test runSimulation on Project Scenario
+        MonteCarlo.currentScenario = 'project';
+        MonteCarlo.iterations = 5000;
+        MonteCarlo.targetThreshold = 55;
+        MonteCarlo.runSimulation();
+
+        assert(MonteCarlo.results.samples.length === 5000, `Monte Carlo: 5.000 iterasyon başarıyla hesaplandı (Örneklem: ${MonteCarlo.results.samples.length})`);
+        assert(MonteCarlo.results.mean > 40 && MonteCarlo.results.mean < 70, `Monte Carlo: Ortalama proje süresi mantıklı aralıkta: ${MonteCarlo.results.mean.toFixed(2)} gün`);
+        assert(MonteCarlo.results.p10 <= MonteCarlo.results.p50 && MonteCarlo.results.p50 <= MonteCarlo.results.p90, `Monte Carlo: Yüzdelik sıralaması tutarlı (P10: ${MonteCarlo.results.p10.toFixed(1)} <= P50: ${MonteCarlo.results.p50.toFixed(1)} <= P90: ${MonteCarlo.results.p90.toFixed(1)})`);
+        assert(MonteCarlo.results.probBelowTarget >= 0 && MonteCarlo.results.probBelowTarget <= 100, `Monte Carlo: Hedef sağlama olasılığı geçerli yüzdede: %${MonteCarlo.results.probBelowTarget.toFixed(1)}`);
+        assert(MonteCarlo.results.bins.length === 30, `Monte Carlo: 30 Histogram kutusu oluşturuldu`);
+
+        let binCountTotal = 0;
+        MonteCarlo.results.bins.forEach(b => { binCountTotal += b.count; });
+        assert(binCountTotal === 5000, `Monte Carlo: Histogram kutuları toplam örneklem sayısını karşılıyor: ${binCountTotal}`);
+
+        // Test Canvas drawing without throwing
+        MonteCarlo.drawCharts();
+        assert(true, "Monte Carlo: Histogram ve S-Eğrisi Canvas çizimleri hatasız çalıştı");
+    } catch (e) {
+        console.error('Monte Carlo Test hatası:', e);
         failedTests++;
     }
 

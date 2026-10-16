@@ -139,6 +139,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ['KaizenA3', () => typeof KaizenA3 !== 'undefined' && KaizenA3.init()],
         ['CarbonFootprint', () => typeof CarbonFootprint !== 'undefined' && CarbonFootprint.init()],
         ['AcceptanceSampling', () => typeof AcceptanceSampling !== 'undefined' && AcceptanceSampling.init()],
+        ['MonteCarlo', () => typeof MonteCarlo !== 'undefined' && MonteCarlo.init()],
         ['License', () => typeof License !== 'undefined' && License.init()]
     ];
 

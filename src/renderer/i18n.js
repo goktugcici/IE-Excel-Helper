@@ -405,6 +405,9 @@ const I18n = {
 
             // Acceptance Sampling (ANSI/ASQ Z1.4)
             navAcceptanceSampling: 'Kabul Örneklemesi (ANSI Z1.4)',
+            navMonteCarlo: 'Monte Carlo Simülasyonu',
+            mcHeaderTitle: 'Monte Carlo Risk ve Belirsizlik Simülatörü',
+            mcHeaderDesc: 'Üretim süreleri, talep dalgalanmaları ve tedarik gecikmelerini 10.000 iterasyonla simüle ederek P10/P50/P90 güven sınırlarını ve risk olasılıklarını analiz edin.',
             samplingTitle: 'Giriş Kalite Kontrol & Kabul Örneklemesi (ANSI/ASQ Z1.4)',
             samplingDesc: 'Parti boyutu, muayene seviyesi ve AQL parametrelerine göre örneklem hacmini (n), kabul/ret sınırlarını (Ac/Re) belirleyin ve OC eğrisi ile risk analizi yapın.',
             btnExportSampling: '📊 Kabul Örnekleme Raporu Al (.xlsx)',
@@ -626,6 +629,9 @@ const I18n = {
 
             // Acceptance Sampling (ANSI/ASQ Z1.4)
             navAcceptanceSampling: 'Acceptance Sampling (ANSI Z1.4)',
+            navMonteCarlo: 'Monte Carlo Simulation',
+            mcHeaderTitle: 'Monte Carlo Risk & Uncertainty Simulator',
+            mcHeaderDesc: 'Simulate production lead times, demand variations and delivery delays across 10,000 iterations to evaluate P10/P50/P90 confidence limits and risk probabilities.',
             samplingTitle: 'Incoming Quality & Acceptance Sampling (ANSI/ASQ Z1.4)',
             samplingDesc: 'Determine sample size (n) and acceptance/rejection criteria (Ac/Re) based on lot size, inspection level, and AQL; analyze risks via OC curves.',
             btnExportSampling: '📊 Export Sampling Report (.xlsx)',

@@ -16,7 +16,8 @@ const License = {
         'vsm-analyst',
         'kaizen-a3',
         'carbon-footprint',
-        'acceptance-sampling'
+        'acceptance-sampling',
+        'monte-carlo'
     ],
 
     // Kısıtlı erişim tab'ları (tamamen kilitli değil, limitli)
@@ -182,7 +183,8 @@ const License = {
                 'vsm-analyst': 'Değer Akışı Haritalama (VSM)',
                 'kaizen-a3': 'Kaizen A3 Problem Çözme',
                 'carbon-footprint': 'Karbon Ayak İzi & Sürdürülebilirlik',
-                'acceptance-sampling': 'Kabul Örneklemesi (ANSI Z1.4)'
+                'acceptance-sampling': 'Kabul Örneklemesi (ANSI Z1.4)',
+                'monte-carlo': 'Monte Carlo Risk ve Belirsizlik Simülatörü'
             },
             EN: {
                 'advanced-lookup': 'Advanced Search & Calculation',
@@ -199,7 +201,8 @@ const License = {
                 'vsm-analyst': 'Value Stream Mapping (VSM)',
                 'kaizen-a3': 'Kaizen A3 Problem Solving',
                 'carbon-footprint': 'Carbon Footprint & Sustainability',
-                'acceptance-sampling': 'Acceptance Sampling (ANSI Z1.4)'
+                'acceptance-sampling': 'Acceptance Sampling (ANSI Z1.4)',
+                'monte-carlo': 'Monte Carlo Risk & Uncertainty Simulator'
             }
         };
 
