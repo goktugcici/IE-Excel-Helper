@@ -444,6 +444,13 @@
                                     <span class="file-name" id="loaded-file-name">dosya.xlsx</span>
                                     <button class="btn-remove-file" id="btn-remove-excel" title="Dosyayı Kaldır">✕</button>
                                 </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 6px 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px;">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span class="status-indicator-dot green" style="animation: pulseDot 2s infinite; width: 8px; height: 8px;"></span>
+                                        <span style="font-size: 0.8rem; font-weight: 600; color: #10b981;">Canlı İzleme (Auto-Sync) Aktif</span>
+                                    </div>
+                                    <span style="font-size: 0.72rem; color: var(--text-muted);" title="Excel'de Ctrl+S ile kaydettiğinizde veriler anında burada yenilenir">Excel'de kaydettiğinizde otomatik yenilenir</span>
+                                </div>
                             </div>
                             
                             <div class="form-group">
@@ -1923,7 +1930,12 @@
                     </div>
 
                     <div class="pareto-output-pane card glass-card" style="display: flex; flex-direction: column;">
-                        <h3>Pareto Grafiği (80/20 Analizi)</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0;">Pareto Grafiği (80/20 Analizi)</h3>
+                            <button class="btn btn-secondary btn-sm btn-export-canvas" data-canvas="canvas-pareto-chart" data-name="pareto-grafigi" style="padding: 4px 10px; font-size: 0.78rem; display: flex; align-items: center; gap: 4px;" title="Yüksek Çözünürlüklü PNG Olarak İndir">
+                                <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> PNG İndir
+                            </button>
+                        </div>
                         <div class="chart-container" style="position: relative; height: 320px; width: 100%; margin-top: 15px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid var(--border-color); padding: 10px;">
                             <canvas id="canvas-pareto-chart" width="600" height="300" style="width:100%; height:100%; display:block;"></canvas>
                         </div>
@@ -1999,7 +2011,12 @@
                     </div>
 
                     <div class="spc-output-pane card glass-card" style="display: flex; flex-direction: column;">
-                        <h3>Kontrol Grafiği</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0;">Kontrol Grafiği</h3>
+                            <button class="btn btn-secondary btn-sm btn-export-canvas" data-canvas="canvas-spc-chart" data-name="spc-kontrol-grafigi" style="padding: 4px 10px; font-size: 0.78rem; display: flex; align-items: center; gap: 4px;" title="Yüksek Çözünürlüklü PNG Olarak İndir">
+                                <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> PNG İndir
+                            </button>
+                        </div>
                         <div class="chart-container" style="position: relative; height: 320px; width: 100%; margin-top: 15px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid var(--border-color); padding: 10px;">
                             <canvas id="canvas-spc-chart" width="600" height="300" style="width:100%; height:100%; display:block;"></canvas>
                         </div>
@@ -2200,7 +2217,12 @@
                     </div>
 
                     <div class="capability-output-pane card glass-card" style="display: flex; flex-direction: column;">
-                        <h3>Dağılım ve Normal Dağılım Eğrisi</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0;">Dağılım ve Normal Dağılım Eğrisi</h3>
+                            <button class="btn btn-secondary btn-sm btn-export-canvas" data-canvas="canvas-capability-chart" data-name="proses-yetenek-grafigi" style="padding: 4px 10px; font-size: 0.78rem; display: flex; align-items: center; gap: 4px;" title="Yüksek Çözünürlüklü PNG Olarak İndir">
+                                <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> PNG İndir
+                            </button>
+                        </div>
                         <div class="chart-container" style="position: relative; height: 320px; width: 100%; margin-top: 15px; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid var(--border-color); padding: 10px;">
                             <canvas id="canvas-capability-chart" width="600" height="300" style="width:100%; height:100%; display:block;"></canvas>
                         </div>
@@ -2720,7 +2742,12 @@
 
                         <!-- Saw-tooth Canvas -->
                         <div class="card glass-card">
-                            <h3 style="margin-bottom: 0.75rem; text-align: center;">Değer Akış Zaman Merdiveni (Time Ladder)</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h3 style="margin: 0;">Değer Akış Zaman Merdiveni (Time Ladder)</h3>
+                                <button class="btn btn-secondary btn-sm btn-export-canvas" data-canvas="canvas-vsm-ladder" data-name="vsm-zaman-merdiveni" style="padding: 4px 10px; font-size: 0.78rem; display: flex; align-items: center; gap: 4px;" title="Yüksek Çözünürlüklü PNG Olarak İndir">
+                                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> PNG İndir
+                                </button>
+                            </div>
                             <div style="display: flex; justify-content: center; align-items: center; min-height: 220px; background: rgba(0,0,0,0.2); border-radius: 8px; padding: 10px;">
                                 <canvas id="canvas-vsm-ladder" width="450" height="200" style="width: 100%; display: block;"></canvas>
                             </div>
@@ -2880,7 +2907,12 @@
 
                         <!-- Canvas Fishbone -->
                         <div class="card glass-card">
-                            <h3 style="margin-bottom: 0.75rem; text-align: center;">Balık Kılçığı (Ishikawa 6M) Diyagramı</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h3 style="margin: 0;">Balık Kılçığı (Ishikawa 6M) Diyagramı</h3>
+                                <button class="btn btn-secondary btn-sm btn-export-canvas" data-canvas="canvas-a3-fishbone" data-name="balik-kilcigi-ishikawa" style="padding: 4px 10px; font-size: 0.78rem; display: flex; align-items: center; gap: 4px;" title="Yüksek Çözünürlüklü PNG Olarak İndir">
+                                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> PNG İndir
+                                </button>
+                            </div>
                             <div style="display: flex; justify-content: center; align-items: center; min-height: 270px; background: rgba(0,0,0,0.25); border-radius: 8px; padding: 8px;">
                                 <canvas id="canvas-a3-fishbone" width="500" height="270" style="width: 100%; display: block;"></canvas>
                             </div>
@@ -2994,7 +3026,12 @@
 
                         <!-- Canvas Donut -->
                         <div class="card glass-card">
-                            <h3 style="margin-bottom: 0.75rem; text-align: center;">Kapsam Dağılımı (Scope Breakdown)</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h3 style="margin: 0;">Kapsam Dağılımı (Scope Breakdown)</h3>
+                                <button class="btn btn-secondary btn-sm btn-export-canvas" data-canvas="canvas-carbon-donut" data-name="karbon-emisyon-dagilimi" style="padding: 4px 10px; font-size: 0.78rem; display: flex; align-items: center; gap: 4px;" title="Yüksek Çözünürlüklü PNG Olarak İndir">
+                                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> PNG İndir
+                                </button>
+                            </div>
                             <div style="display: flex; justify-content: center; align-items: center; min-height: 220px; background: rgba(0,0,0,0.25); border-radius: 8px; padding: 10px;">
                                 <canvas id="canvas-carbon-donut" width="450" height="200" style="width: 100%; display: block;"></canvas>
                             </div>
@@ -3109,7 +3146,12 @@
 
                         <!-- Canvas OC Curve -->
                         <div class="card glass-card">
-                            <h3 style="margin-bottom: 0.75rem; text-align: center;">Operating Characteristic (OC Eğrisi)</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h3 style="margin: 0;">Operating Characteristic (OC Eğrisi)</h3>
+                                <button class="btn btn-secondary btn-sm btn-export-canvas" data-canvas="canvas-sampling-oc" data-name="kabul-ornekleme-oc-egrisi" style="padding: 4px 10px; font-size: 0.78rem; display: flex; align-items: center; gap: 4px;" title="Yüksek Çözünürlüklü PNG Olarak İndir">
+                                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> PNG İndir
+                                </button>
+                            </div>
                             <div style="display: flex; justify-content: center; align-items: center; min-height: 220px; background: rgba(0,0,0,0.25); border-radius: 8px; padding: 10px;">
                                 <canvas id="canvas-sampling-oc" width="450" height="200" style="width: 100%; display: block;"></canvas>
                             </div>

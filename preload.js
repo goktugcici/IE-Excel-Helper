@@ -25,6 +25,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
     deactivateLicense: () => ipcRenderer.invoke('license:deactivate'),
     checkLicense: () => ipcRenderer.invoke('license:periodicCheck'),
     
+    // File Watcher (Canlı Dosya İzleme - Auto-Sync)
+    startWatchFile: (filePath) => ipcRenderer.invoke('file:startWatch', filePath),
+    stopWatchFile: () => ipcRenderer.invoke('file:stopWatch'),
+    onFileChanged: (callback) => {
+        const handler = (event, filePath) => callback(filePath);
+        ipcRenderer.on('file:changed', handler);
+        return () => ipcRenderer.removeListener('file:changed', handler);
+    },
+
     // Helper to identify desktop context
     isDesktop: true
 });

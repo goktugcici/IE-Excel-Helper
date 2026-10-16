@@ -122,20 +122,41 @@ const ExcelConn = {
                 });
             }
         });
+
+        // Auto-Sync File Watcher event listener
+        if (window.electronAPI && typeof window.electronAPI.onFileChanged === 'function') {
+            window.electronAPI.onFileChanged((changedPath) => {
+                if (AppState.loadedExcelData && AppState.loadedExcelData.filePath === changedPath) {
+                    this.loadFile(changedPath, { silent: true });
+                }
+            });
+        }
     },
 
-    async loadFile(filePath) {
-        showToast("Excel dosyası okunuyor...");
+    async loadFile(filePath, options = {}) {
+        const isSilent = options.silent === true;
+        if (!isSilent) {
+            showToast("Excel dosyası okunuyor...");
+        } else {
+            showToast("🔄 Excel dosyası güncellendi, veriler canlı yenilendi!");
+        }
+
         const result = await window.electronAPI.readFile(filePath);
 
         if (result.success) {
+            const previousSheetIdx = AppState.activeSheetIndex || 0;
             AppState.setExcelData(result.data);
+
+            // Start watching file for live changes
+            if (window.electronAPI && typeof window.electronAPI.startWatchFile === 'function') {
+                window.electronAPI.startWatchFile(filePath);
+            }
             
             // Update top status dot
             const statusBadge = document.getElementById('excel-connection-status');
             if (statusBadge) {
                 statusBadge.innerHTML = `
-                    <span class="status-indicator-dot green"></span>
+                    <span class="status-indicator-dot green" style="box-shadow: 0 0 8px #10b981;"></span>
                     <span class="status-text">Excel: ${AppState.loadedExcelData.fileName}</span>
                 `;
             }
@@ -155,16 +176,33 @@ const ExcelConn = {
                 AppState.loadedExcelData.sheets.forEach((sheet, index) => {
                     sheetSelect.insertAdjacentHTML('beforeend', `<option value="${index}">${sheet.name}</option>`);
                 });
+                if (previousSheetIdx < AppState.loadedExcelData.sheets.length) {
+                    sheetSelect.value = String(previousSheetIdx);
+                    AppState.activeSheetIndex = previousSheetIdx;
+                }
             }
 
             this.renderPreviewGrid();
-            showToast("Excel dosyası başarıyla bağlandı!");
+
+            // Reconfigure lookup selector options if connected
+            if (AppState.lookupSource === 'loaded') {
+                if (typeof configureLookupUI === 'function') configureLookupUI();
+                if (typeof updateLookupFormula === 'function') updateLookupFormula();
+            }
+
+            if (!isSilent) {
+                showToast("Excel dosyası başarıyla bağlandı! (Canlı izleme aktif)");
+            }
         } else {
             showToast("Dosya okuma hatası: " + result.error, true);
         }
     },
 
     unloadFile() {
+        if (window.electronAPI && typeof window.electronAPI.stopWatchFile === 'function') {
+            window.electronAPI.stopWatchFile();
+        }
+
         AppState.clearExcelData();
 
         // Reset top status dot

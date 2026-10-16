@@ -1,5 +1,6 @@
 const { dialog, shell, app, BrowserWindow } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const ExcelJS = require('exceljs');
 const Store = require('electron-store');
 const templateGenerator = require('./templates');
@@ -10,6 +11,12 @@ const ExcelExportService = require('./excel-export-service');
 // Initialize electron-store
 const store = new Store();
 const licenseManager = new LicenseManager(store);
+
+// File Watcher State (Canlı Dosya İzleme)
+let currentWatcher = null;
+let lastWatchedPath = null;
+let lastMtime = 0;
+let debounceTimer = null;
 
 function registerIpcHandlers(ipcMain, windowProvider) {
     const getWin = () => (typeof windowProvider === 'function' ? windowProvider() : windowProvider) || BrowserWindow.getFocusedWindow();
@@ -325,6 +332,80 @@ function registerIpcHandlers(ipcMain, windowProvider) {
             Logger.error('Periyodik lisans kontrol hatası', error);
             return { isPremium: false, key: null };
         }
+    });
+
+    // === File Watcher Handlers (Canlı Dosya İzleme) ===
+    const stopWatcherInternal = () => {
+        if (debounceTimer) {
+            clearTimeout(debounceTimer);
+            debounceTimer = null;
+        }
+        if (currentWatcher) {
+            try { currentWatcher.close(); } catch (e) {}
+            currentWatcher = null;
+        }
+        lastWatchedPath = null;
+    };
+
+    ipcMain.handle('file:startWatch', async (event, targetPath) => {
+        stopWatcherInternal();
+        if (!targetPath || !fs.existsSync(targetPath)) {
+            return { success: false, error: 'Dosya bulunamadı' };
+        }
+
+        try {
+            const stat = fs.statSync(targetPath);
+            lastMtime = stat.mtimeMs;
+            lastWatchedPath = targetPath;
+            const dir = path.dirname(targetPath);
+            const targetBase = path.basename(targetPath).toLowerCase();
+
+            currentWatcher = fs.watch(dir, (eventType, filename) => {
+                if (!filename) return;
+                if (filename.toLowerCase() === targetBase) {
+                    if (debounceTimer) clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(() => {
+                        try {
+                            if (!fs.existsSync(targetPath)) return;
+                            const newStat = fs.statSync(targetPath);
+                            if (newStat.mtimeMs > lastMtime) {
+                                lastMtime = newStat.mtimeMs;
+                                const win = getWin();
+                                if (win && !win.isDestroyed()) {
+                                    win.webContents.send('file:changed', targetPath);
+                                }
+                            }
+                        } catch (err) {
+                            // Excel may briefly hold a write lock; retry once after 400ms
+                            setTimeout(() => {
+                                try {
+                                    if (fs.existsSync(targetPath)) {
+                                        const retryStat = fs.statSync(targetPath);
+                                        if (retryStat.mtimeMs > lastMtime) {
+                                            lastMtime = retryStat.mtimeMs;
+                                            const win = getWin();
+                                            if (win && !win.isDestroyed()) {
+                                                win.webContents.send('file:changed', targetPath);
+                                            }
+                                        }
+                                    }
+                                } catch (e) {}
+                            }, 400);
+                        }
+                    }, 500);
+                }
+            });
+
+            return { success: true };
+        } catch (error) {
+            Logger.error('Dosya izleyici hatası', error);
+            return { success: false, error: error.message };
+        }
+    });
+
+    ipcMain.handle('file:stopWatch', async () => {
+        stopWatcherInternal();
+        return { success: true };
     });
 }
 

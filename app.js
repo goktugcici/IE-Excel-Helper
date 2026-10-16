@@ -24,6 +24,54 @@ window.translateFormula = (formulaText, toLang) => {
     return I18n.translateFormula(formulaText, toLang);
 };
 
+// High-DPI Canvas Graphic Exporter (PNG)
+window.exportCanvasAsImage = (canvasId, defaultFilename = 'grafik.png') => {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) {
+        showToast('Dışa aktarılacak grafik bulunamadı!', true);
+        return;
+    }
+
+    try {
+        // High-DPI export (2x scale for sharp, high-res presentation graphics)
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = canvas.width * 2;
+        exportCanvas.height = canvas.height * 2;
+        const ctx = exportCanvas.getContext('2d');
+
+        // Solid background matching current theme
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        ctx.fillStyle = isDark ? '#111827' : '#ffffff';
+        ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+        // Draw original canvas scaled up
+        ctx.drawImage(canvas, 0, 0, exportCanvas.width, exportCanvas.height);
+
+        // Download PNG
+        const link = document.createElement('a');
+        link.download = defaultFilename.endsWith('.png') ? defaultFilename : defaultFilename + '.png';
+        link.href = exportCanvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(`Grafik başarıyla indirildi: ${link.download}`);
+    } catch (err) {
+        showToast('Grafik indirme hatası: ' + err.message, true);
+    }
+};
+
+// Global click delegation for canvas export buttons
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('.btn-export-canvas');
+    if (btn) {
+        const canvasId = btn.getAttribute('data-canvas');
+        const defaultName = (btn.getAttribute('data-name') || 'grafik') + '.png';
+        if (canvasId) {
+            window.exportCanvasAsImage(canvasId, defaultName);
+        }
+    }
+});
+
 // Global error handlers
 window.addEventListener('error', (event) => {
     console.error('Renderer Error:', event.error || event.message);
