@@ -211,7 +211,7 @@
                     <p>Excel'de veri analizi, üretim planlama, kalite kontrol ve modelleme için formül rehberiniz.</p>
                 </div>
                 <div class="desktop-status-area" style="display: flex; gap: 1rem; align-items: center;">
-                    <button class="btn premium-sidebar-btn premium-upgrade" id="btn-premium-header" style="padding: 0.45rem 1rem; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; border-radius: 20px; cursor: pointer;">
+                    <button class="btn premium-sidebar-btn premium-upgrade" id="btn-premium-header" style="padding: 0.45rem 1.1rem; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 6px; border-radius: 20px; cursor: pointer; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);">
                         <span class="premium-icon">⭐</span> <span class="premium-btn-text">Premium'a Geç</span>
                     </button>
                     <button class="btn btn-secondary btn-icon" id="theme-toggle" title="Tema Değiştir" style="padding: 0.5rem; border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
@@ -219,7 +219,7 @@
                             <path fill="currentColor" d="M12.3 2a10 10 0 0 0-1.9-.2 10 10 0 1 0 10.7 10.7 10 10 0 0 0-.2-1.9 8.3 8.3 0 0 1-8.6-8.6z"/>
                         </svg>
                     </button>
-                    <div class="ie-badge" id="excel-connection-status">
+                    <div class="ie-badge" id="excel-connection-status" style="cursor: pointer;" title="Excel Dosyası Seçmek veya Değiştirmek İçin Tıklayın">
                         <span class="status-indicator-dot red"></span>
                         <span class="status-text">Excel Dosyası Bağlı Değil</span>
                     </div>
@@ -240,6 +240,9 @@
                                 </button>
                                 <button class="btn btn-secondary" id="welcome-btn-templates">
                                     <span data-i18n="welcomeTemplatesBtn">Şablonları Keşfet</span>
+                                </button>
+                                <button class="btn btn-secondary" id="welcome-btn-upload-excel" style="background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.35); font-weight: 600;">
+                                    <span>📁 Excel Dosyası Bağla</span>
                                 </button>
                             </div>
                         </div>

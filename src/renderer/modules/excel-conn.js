@@ -31,23 +31,59 @@ const ExcelConn = {
         ]
     },
 
+    async promptOpenFile() {
+        if (window.electronAPI && window.electronAPI.openFile) {
+            const filePath = await window.electronAPI.openFile();
+            if (filePath) {
+                this.loadFile(filePath);
+            }
+        } else {
+            showToast("Dosya seçimi sadece masaüstü sürümünde kullanılabilir.", true);
+        }
+    },
+
     init() {
         const selectExcelBtn = document.getElementById('btn-select-excel');
         const removeExcelBtn = document.getElementById('btn-remove-excel');
         const sheetSelect = document.getElementById('excel-sheet-select');
+        const statusBadge = document.getElementById('excel-connection-status');
+        const welcomeUploadBtn = document.getElementById('welcome-btn-upload-excel');
 
         if (selectExcelBtn) {
-            selectExcelBtn.addEventListener('click', async () => {
-                if (window.electronAPI && window.electronAPI.openFile) {
-                    const filePath = await window.electronAPI.openFile();
-                    if (filePath) {
-                        this.loadFile(filePath);
+            selectExcelBtn.addEventListener('click', () => this.promptOpenFile());
+        }
+
+        if (statusBadge) {
+            statusBadge.style.cursor = 'pointer';
+            statusBadge.title = 'Excel Dosyası Seç / Bağla';
+            statusBadge.addEventListener('click', () => this.promptOpenFile());
+        }
+
+        if (welcomeUploadBtn) {
+            welcomeUploadBtn.addEventListener('click', () => this.promptOpenFile());
+        }
+
+        // Global Drag & Drop Excel File Support
+        window.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+        });
+
+        window.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                const ext = file.name.split('.').pop().toLowerCase();
+                if (['xlsx', 'xls', 'csv'].includes(ext)) {
+                    if (file.path) {
+                        this.loadFile(file.path);
                     }
                 } else {
-                    showToast("Dosya seçimi sadece masaüstü sürümünde kullanılabilir.", true);
+                    showToast("Lütfen sadece Excel (.xlsx, .xls) veya CSV dosyası yükleyin.", true);
                 }
-            });
-        }
+            }
+        });
 
         if (removeExcelBtn) {
             removeExcelBtn.addEventListener('click', () => {
