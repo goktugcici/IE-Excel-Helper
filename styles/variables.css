@@ -1,0 +1,41 @@
+/* ==========================================================================
+   variables.css — CSS Custom Properties & Design Tokens
+   Dark theme is the default. Light theme overrides via [data-theme='light'].
+   ========================================================================== */
+
+:root {
+    /* Background Colors */
+    --bg-dark: #090d16;
+    --bg-card: rgba(22, 31, 48, 0.7);
+    --bg-card-hover: rgba(28, 40, 62, 0.85);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    
+    /* Excel & Engineering Accents */
+    --excel-green: #107c41;
+    --excel-green-light: #1f9a55;
+    --accent-cyan: #00f2fe;
+    --accent-blue: #4facfe;
+    --accent-light: #a78bfa;
+    --error-red: #ff5e62;
+    --warning-orange: #ff9966;
+    
+    /* Font Stack */
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Override */
+[data-theme='light'] {
+    --bg-dark: #f5f7fa;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --bg-card-hover: rgba(245, 247, 250, 0.95);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+}

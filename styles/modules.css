@@ -1,0 +1,1350 @@
+/* ==========================================================================
+   modules.css — Module-Specific Styles
+   Simulator Grid, Lookup Grids, Dictionary Cards, Template Cards,
+   IE Calculator Cards, Error Cards, Excel Preview Table, Flowchart
+   ========================================================================== */
+
+/* ---- Excel Style Simulator Grid ---- */
+.simulator-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sim-grid-container {
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    background-color: #0c121e;
+}
+
+.preview-table-container, .lookup-grid-scroll {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.sim-excel-grid {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--font-sans);
+}
+
+.sim-excel-grid th, .sim-excel-grid td {
+    border: 1px solid #1e293b;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    position: relative;
+}
+
+.sim-excel-grid th {
+    background-color: #111827;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.sim-excel-grid th:first-child {
+    width: 50px;
+}
+
+.sim-excel-grid td {
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+}
+
+/* Interactive cell states */
+.sim-excel-grid td.source-cell {
+    border: 2px solid var(--excel-green-light) !important;
+    background-color: rgba(16, 124, 65, 0.15);
+}
+
+.sim-excel-grid td.target-cell {
+    border: 2px solid var(--accent-blue) !important;
+    background-color: rgba(79, 172, 254, 0.15);
+    font-weight: 700;
+}
+
+.sim-excel-grid td.referenced-cell {
+    border: 2px dashed var(--warning-orange) !important;
+    background-color: rgba(255, 153, 102, 0.15);
+}
+
+/* Scanning highlight for lookup animation */
+.sim-excel-grid tr.row-scanning {
+    background-color: rgba(0, 242, 254, 0.08);
+}
+
+.sim-excel-grid tr.row-matched {
+    background-color: rgba(16, 124, 65, 0.12);
+}
+
+.sim-excel-grid td.cell-scanning {
+    border: 2px solid var(--accent-cyan) !important;
+}
+
+.sim-excel-grid td.cell-matched {
+    border: 2px solid var(--excel-green-light) !important;
+    background-color: rgba(16, 124, 65, 0.25);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.cell-ref-tag {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+/* ---- Formula Result Display ---- */
+.formula-result-box {
+    background-color: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.formula-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.formula-item .label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.formula-item .value-highlight {
+    font-weight: 700;
+    color: var(--accent-cyan);
+}
+
+.formula-code {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    background-color: #090d16;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.formula-code.highlight {
+    color: #10b981;
+    background-color: rgba(16, 124, 65, 0.1);
+    font-weight: 600;
+}
+
+.formula-code.block {
+    display: block;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    word-break: break-all;
+}
+
+.formula-copy-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-grow: 1;
+    max-width: 100%;
+}
+
+.formula-copy-wrapper .formula-code {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.explanation-box {
+    background-color: rgba(79, 172, 254, 0.06);
+    border-left: 4px solid var(--accent-blue);
+    padding: 1rem;
+    border-radius: 0 12px 12px 0;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+/* ---- Lookup Sub-tabs ---- */
+.tabs-sub {
+    display: flex;
+    gap: 0.5rem;
+    background-color: #0f172a;
+    padding: 0.35rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.tab-sub-btn {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: var(--transition-fast);
+}
+
+.tab-sub-btn.active {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- EĞER (IF) Flowchart ---- */
+.if-block-card {
+    background-color: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--accent-blue);
+}
+
+.if-block-card.secondary {
+    border-left-color: var(--accent-light);
+}
+
+.if-block-card.tertiary {
+    border-left-color: var(--warning-orange);
+}
+
+.if-badge-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.if-badge-title.secondary {
+    color: var(--accent-light);
+}
+
+.if-badge-title.dark {
+    color: var(--warning-orange);
+}
+
+.nested-toggle-area {
+    margin-bottom: 1rem;
+}
+
+/* ---- Flowchart Display ---- */
+.flowchart-box {
+    background-color: #090d16;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.flow-step {
+    background-color: #1e293b;
+    border: 1px solid var(--border-color);
+    padding: 0.65rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.flow-arrow {
+    font-size: 1rem;
+}
+
+.flow-decision {
+    background-color: rgba(79, 172, 254, 0.15);
+    border: 1px solid var(--accent-blue);
+    padding: 0.85rem 1.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.flow-branch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.branch-yes, .branch-no {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.branch-yes span, .branch-no span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: bold;
+}
+
+.flow-result {
+    background-color: rgba(16, 124, 65, 0.15);
+    border: 1px solid var(--excel-green-light);
+    color: #34d399;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.branch-no .flow-result {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: var(--error-red);
+    color: #fca5a5;
+}
+
+.nested-flow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+/* Highlight active flowchart nodes */
+.flow-node-active {
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    border-color: var(--accent-cyan);
+}
+
+/* ---- IE Calculators Layout ---- */
+.ie-calcs-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .ie-calcs-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.calc-selector-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.calc-sel-btn {
+    background-color: rgba(22, 31, 48, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.calc-sel-btn:hover {
+    background-color: var(--bg-card-hover);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.calc-sel-btn.active {
+    background-color: rgba(16, 124, 65, 0.08);
+    border-color: var(--excel-green-light);
+    box-shadow: 0 0 10px rgba(16, 124, 65, 0.15);
+}
+
+.calc-btn-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.calc-sel-btn.active .calc-btn-title {
+    color: var(--excel-green-light);
+}
+
+.calc-btn-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.calc-content-card {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.calc-module {
+    animation: fadeIn var(--transition-smooth);
+}
+
+.calc-intro-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---- OEE Progress Bars ---- */
+.oee-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background-color: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.oee-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.oee-bar-label {
+    font-size: 0.9rem;
+    color: #e2e8f0;
+}
+
+.bar-bg {
+    background-color: #1e293b;
+    height: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bar-fill {
+    background: linear-gradient(to right, var(--excel-green) 0%, var(--excel-green-light) 100%);
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.6s cubic-bezier(0.1, 0.8, 0.2, 1);
+    box-shadow: 0 0 8px rgba(16, 124, 65, 0.4);
+}
+
+.oee-bar-item.total .bar-fill {
+    background: linear-gradient(to right, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+/* ---- Miniature Result Cards ---- */
+.result-card-mini {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.res-title {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.res-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #ffffff;
+    font-family: var(--font-sans);
+}
+
+.res-formula-desc {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-light);
+}
+
+/* ---- Excel Sheet Export / Preview ---- */
+.excel-export-section {
+    border-top: 1px solid var(--border-color);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+}
+
+.export-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.export-header h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.export-btn-group {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.export-instructions {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.excel-preview-box {
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    overflow-x: auto;
+    background-color: #0b0f19;
+}
+
+.excel-preview-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+}
+
+.excel-preview-table td {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0.5rem 0.85rem;
+}
+
+.excel-preview-table tr:first-child td {
+    background-color: #161f30;
+    font-weight: bold;
+    color: #e2e8f0;
+}
+
+.excel-preview-table td.col-idx {
+    background-color: #111827;
+    color: var(--text-secondary);
+    font-weight: bold;
+    text-align: center;
+    width: 35px;
+}
+
+.excel-preview-table td.excel-formula-val {
+    font-family: var(--font-mono);
+    color: var(--accent-cyan);
+    font-size: 0.75rem;
+}
+
+/* ---- Dictionary Layout ---- */
+.dictionary-controls {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.search-input {
+    background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.02) 0%, transparent 40%);
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    background-color: #1e293b;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.45rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    transition: var(--transition-fast);
+}
+
+.filter-btn:hover {
+    color: #ffffff;
+    background-color: #2e3c54;
+}
+
+.filter-btn.active {
+    background-color: var(--excel-green-light);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.dict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.dict-card {
+    background-color: rgba(22, 31, 48, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: var(--transition-fast);
+}
+
+.dict-card:hover {
+    transform: translateY(-3px);
+    background-color: var(--bg-card-hover);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dict-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.dict-formula-tr {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.dict-formula-en {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.dict-cat-tag {
+    background-color: rgba(79, 172, 254, 0.15);
+    color: var(--accent-blue);
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.dict-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.dict-example {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+
+.dict-example-title {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--accent-light);
+    margin-bottom: 0.25rem;
+}
+
+.dict-example-val {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #34d399;
+}
+
+/* ---- Error Resolving Cards Grid ---- */
+.errors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.error-card {
+    background-color: rgba(22, 31, 48, 0.55);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--error-red);
+}
+
+.error-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.error-badge {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--error-red);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.error-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.error-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+}
+
+.error-solution {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.error-solution h4 {
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    margin-bottom: 0.5rem;
+}
+
+.error-solution ul {
+    list-style-position: inside;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* ---- Template Library Grid & Cards ---- */
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.template-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.template-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(16, 124, 65, 0.4);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+    background-color: var(--bg-card-hover);
+}
+
+.template-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.template-icon {
+    font-size: 2rem;
+    background: rgba(16, 124, 65, 0.1);
+    color: var(--excel-green-light);
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.template-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #f1f5f9;
+}
+
+.template-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+}
+
+.template-meta {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.template-kpis-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.template-kpis-val {
+    font-size: 0.8rem;
+    color: var(--accent-blue);
+    font-weight: 500;
+}
+
+.template-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.template-actions .btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    flex: 1;
+    justify-content: center;
+}
+
+/* ---- Welcome Page (Ana Sayfa) ---- */
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    animation: fadeIn var(--transition-smooth);
+}
+
+.welcome-hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    padding: 2.5rem !important;
+    background: linear-gradient(135deg, rgba(22, 31, 48, 0.7) 0%, rgba(16, 124, 65, 0.05) 100%) !important;
+}
+
+@media (max-width: 900px) {
+    .welcome-hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+.hero-content h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-tip-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.tip-badge {
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--warning-orange);
+    border: 1px solid rgba(255, 153, 102, 0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+.hero-tip-card p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.recent-files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.recent-file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.recent-file-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.recent-file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.recent-file-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #f1f5f9;
+}
+
+.recent-file-path {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    word-break: break-all;
+}
+
+.recent-file-time {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.quick-links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.quick-link-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.quick-link-item:hover {
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(16, 124, 65, 0.3);
+}
+
+.quick-link-icon {
+    font-size: 1.5rem;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+}
+
+.quick-link-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+.quick-link-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ---- Data Input Tables & Alerts (Pareto & SPC) ---- */
+.data-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+}
+.data-table th, .data-table td {
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    text-align: left;
+}
+.data-table th {
+    background-color: rgba(22, 31, 48, 0.7);
+    font-weight: bold;
+    color: var(--text-primary);
+}
+.data-table tr {
+    background-color: rgba(255, 255, 255, 0.01);
+}
+.data-table tr:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+.data-table .form-input {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+.data-table .btn-delete-row {
+    background: transparent;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 4px 8px;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+.data-table .btn-delete-row:hover {
+    color: #ff6b6b;
+}
+
+/* Alerts and Status Colors */
+.green-alert {
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+    background: rgba(16, 185, 129, 0.08) !important;
+    color: rgb(16, 185, 129) !important;
+}
+.red-alert {
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    color: rgb(239, 68, 68) !important;
+}
+.warning-alert {
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    background: rgba(245, 158, 11, 0.08) !important;
+    color: rgb(245, 158, 11) !important;
+}
+
+/* SPC Control Subtabs */
+.spc-type-selectors .spc-sel-btn {
+    flex: 1;
+    padding: 10px 15px;
+    font-weight: 500;
+    text-align: center;
+}
+.spc-type-selectors .spc-sel-btn.active {
+    background-color: var(--accent-color, #107c41);
+    color: white;
+    border-color: var(--accent-color, #107c41);
+}
+
+/* ---- AI Formula Translator Module Styles ---- */
+.ai-translator-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ai-settings-collapsible {
+    display: block;
+}
+
+#ai-prompt-input:focus {
+    border-color: var(--primary-color) !important;
+    outline: none;
+    box-shadow: 0 0 8px rgba(16, 124, 65, 0.25);
+}
+
+.formula-box {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.formula-box button:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ---- Capability Analyst & Ergonomic Risk Module Styles ---- */
+.capability-kpis .kpi-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+    transition: var(--transition-fast);
+}
+.capability-kpis .kpi-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--accent-cyan);
+}
+
+.ergo-select {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+.ergo-select:focus {
+    border-color: var(--accent-cyan);
+}
+
+.ergo-checkbox {
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.ergo-form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ergo-sel-btn {
+    flex: 1;
+    padding: 10px 15px;
+    font-weight: 500;
+    text-align: center;
+}
+.ergo-sel-btn.active {
+    background-color: var(--excel-green);
+    color: white;
+    border-color: var(--excel-green);
+}
+
+/* ---- Premium & Freemium Licensing UI ---- */
+
+/* Sidebar Upgrade CTA Button */
+.premium-sidebar-btn {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+}
+
+.premium-sidebar-btn.premium-upgrade {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #0f172a;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+}
+
+.premium-sidebar-btn.premium-upgrade:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.premium-sidebar-btn.premium-active {
+    background: rgba(16, 124, 65, 0.1);
+    color: var(--excel-green-light);
+    border-color: rgba(16, 124, 65, 0.3);
+}
+
+.premium-sidebar-btn.premium-active:hover {
+    background: rgba(16, 124, 65, 0.18);
+    border-color: var(--excel-green-light);
+}
+
+.premium-icon {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* Sidebar Nav Badges */
+.nav-item {
+    position: relative;
+}
+
+.nav-item.premium-locked {
+    opacity: 0.85;
+}
+
+.nav-item .pro-badge {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #0f172a;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.pro-badge-inline {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: #0f172a;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Paywall Modal */
+.paywall-card {
+    max-width: 480px !important;
+    border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(245, 158, 11, 0.05) !important;
+}
+
+.paywall-icon {
+    font-size: 3rem;
+    margin-top: 0.5rem;
+    display: inline-block;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.paywall-features {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 1.25rem 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.15);
+    padding: 1.25rem !important;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.paywall-features li {
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.paywall-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.5rem 0 0.5rem;
+    padding: 0.85rem;
+    background: linear-gradient(90deg, rgba(245,158,11,0.05) 0%, rgba(245,158,11,0.15) 50%, rgba(245,158,11,0.05) 100%);
+    border-radius: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.15);
+}
+
+.price-amount {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #fbbf24;
+    line-height: 1.1;
+    font-family: var(--font-sans);
+}
+
+.price-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.paywall-buy-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3) !important;
+}
+
+.paywall-buy-btn:hover {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45) !important;
+}
+
+/* License activation feedback messages */
+.license-status-msg {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 1rem;
+    line-height: 1.4;
+}
+
+.license-status-success {
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: #10b981;
+}
+
+.license-status-error {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #ef4444;
+}
+
+.license-status-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+
+

@@ -1,0 +1,316 @@
+/* ==========================================================================
+   themes/light.css — Light Theme Overrides
+   Overrides for hardcoded dark colors that don't use CSS variables.
+   Variable-based colors are handled in variables.css [data-theme='light'].
+   ========================================================================== */
+
+[data-theme='light'] body {
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(16, 124, 65, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(79, 172, 254, 0.05) 0%, transparent 45%);
+}
+
+/* Sidebar */
+[data-theme='light'] .sidebar {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-right-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='light'] .logo-title {
+    background: linear-gradient(to right, #1e293b, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme='light'] .nav-item:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='light'] .nav-item.active {
+    background: linear-gradient(135deg, rgba(16, 124, 65, 0.1) 0%, rgba(31, 154, 85, 0.05) 100%);
+}
+
+/* Top Header */
+[data-theme='light'] .top-header h1 {
+    background: linear-gradient(to right, #1e293b, #64748b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme='light'] .ie-badge {
+    background: rgba(0, 0, 0, 0.03);
+    color: #475569;
+}
+
+/* Panels */
+[data-theme='light'] .panel-header h2 {
+    color: #1e293b;
+}
+
+/* Cards */
+[data-theme='light'] .card-title {
+    color: #1e293b;
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Forms */
+[data-theme='light'] .form-input {
+    background-color: #ffffff;
+    color: #1e293b;
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Toggle Switch */
+[data-theme='light'] .toggle-switch label {
+    background-color: #e2e8f0;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Simulator Grid */
+[data-theme='light'] .sim-grid-container {
+    background-color: #ffffff;
+}
+
+[data-theme='light'] .sim-excel-grid th,
+[data-theme='light'] .sim-excel-grid td {
+    border-color: #e2e8f0;
+}
+
+[data-theme='light'] .sim-excel-grid th {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+[data-theme='light'] .sim-excel-grid td {
+    color: #1e293b;
+}
+
+/* Formula Display */
+[data-theme='light'] .formula-code {
+    color: #1e293b;
+    background-color: #f1f5f9;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='light'] .explanation-box {
+    background-color: rgba(79, 172, 254, 0.06);
+    color: #475569;
+}
+
+/* Buttons */
+[data-theme='light'] .btn-secondary {
+    background-color: #f1f5f9;
+    color: #334155;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='light'] .btn-secondary:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+[data-theme='light'] .btn-copy {
+    background-color: #f1f5f9;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #64748b;
+}
+
+/* Sub tabs */
+[data-theme='light'] .tabs-sub {
+    background-color: #f1f5f9;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='light'] .tab-sub-btn.active {
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+/* Flowchart */
+[data-theme='light'] .flowchart-box {
+    background-color: #f8fafc;
+}
+
+[data-theme='light'] .flow-step {
+    background-color: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Filter Buttons */
+[data-theme='light'] .filter-btn {
+    background-color: #f1f5f9;
+    color: #64748b;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='light'] .filter-btn:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+/* Dictionary Cards */
+[data-theme='light'] .dict-card {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme='light'] .dict-formula-tr {
+    color: #1e293b;
+}
+
+[data-theme='light'] .dict-example {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Error Cards */
+[data-theme='light'] .error-card {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme='light'] .error-solution {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+/* Excel Preview */
+[data-theme='light'] .excel-preview-box {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+}
+
+[data-theme='light'] .excel-preview-table td {
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='light'] .excel-preview-table tr:first-child td {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+[data-theme='light'] .excel-preview-table td.col-idx {
+    background-color: #f8fafc;
+    color: #64748b;
+}
+
+/* Radio Cards */
+[data-theme='light'] .radio-card {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme='light'] .radio-title {
+    color: #1e293b;
+}
+
+/* Calculator buttons */
+[data-theme='light'] .calc-sel-btn {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme='light'] .calc-btn-title {
+    color: #1e293b;
+}
+
+/* Drag Controls */
+[data-theme='light'] .drag-controls {
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* OEE Bars */
+[data-theme='light'] .oee-bars {
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme='light'] .bar-bg {
+    background-color: #e2e8f0;
+}
+
+[data-theme='light'] .oee-bar-label {
+    color: #334155;
+}
+
+/* Result Cards */
+[data-theme='light'] .result-card-mini {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme='light'] .res-value {
+    color: #1e293b;
+}
+
+/* IF Block Cards */
+[data-theme='light'] .if-block-card {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Welcome page and Search palette light overrides */
+[data-theme='light'] .search-palette {
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme='light'] #global-search-input {
+    color: #1e293b;
+}
+
+[data-theme='light'] .search-result-item:hover,
+[data-theme='light'] .search-result-item.selected {
+    background-color: rgba(0, 0, 0, 0.04);
+    color: #1e293b;
+}
+
+[data-theme='light'] .search-result-name {
+    color: #1e293b;
+}
+
+[data-theme='light'] .search-footer {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme='light'] .search-footer kbd {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #334155;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.1), 0 0 0 2px #ffffff;
+}
+
+[data-theme='light'] .welcome-hero {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(16, 124, 65, 0.04) 100%) !important;
+}
+
+[data-theme='light'] .hero-content h3 {
+    color: #1e293b;
+}
+
+[data-theme='light'] .hero-tip-card {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='light'] .hero-tip-card p {
+    color: #475569;
+}
+
+[data-theme='light'] .recent-file-item {
+    background-color: rgba(0, 0, 0, 0.01);
+    border-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='light'] .recent-file-item:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme='light'] .recent-file-name {
+    color: #1e293b;
+}
+
+[data-theme='light'] .quick-link-item {
+    background-color: rgba(0, 0, 0, 0.01);
+    border-color: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme='light'] .quick-link-item:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme='light'] .quick-link-name {
+    color: #1e293b;
+}
