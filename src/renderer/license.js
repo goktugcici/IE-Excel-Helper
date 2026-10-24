@@ -17,7 +17,8 @@ const License = {
         'kaizen-a3',
         'carbon-footprint',
         'acceptance-sampling',
-        'monte-carlo'
+        'monte-carlo',
+        'line-balancing'
     ],
 
     // Kısıtlı erişim tab'ları (tamamen kilitli değil, limitli)
@@ -184,7 +185,8 @@ const License = {
                 'kaizen-a3': 'Kaizen A3 Problem Çözme',
                 'carbon-footprint': 'Karbon Ayak İzi & Sürdürülebilirlik',
                 'acceptance-sampling': 'Kabul Örneklemesi (ANSI Z1.4)',
-                'monte-carlo': 'Monte Carlo Risk ve Belirsizlik Simülatörü'
+                'monte-carlo': 'Monte Carlo Risk ve Belirsizlik Simülatörü',
+                'line-balancing': 'Montaj Hattı Dengeleme (RPW)'
             },
             EN: {
                 'advanced-lookup': 'Advanced Search & Calculation',
@@ -202,7 +204,8 @@ const License = {
                 'kaizen-a3': 'Kaizen A3 Problem Solving',
                 'carbon-footprint': 'Carbon Footprint & Sustainability',
                 'acceptance-sampling': 'Acceptance Sampling (ANSI Z1.4)',
-                'monte-carlo': 'Monte Carlo Risk & Uncertainty Simulator'
+                'monte-carlo': 'Monte Carlo Risk & Uncertainty Simulator',
+                'line-balancing': 'Assembly Line Balancing (RPW)'
             }
         };
 

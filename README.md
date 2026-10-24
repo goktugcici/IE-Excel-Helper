@@ -1,6 +1,6 @@
 # 📊 IE-Excel Pro — Endüstri Mühendisliği Excel Formül Asistanı
 
-[![Version](https://img.shields.io/badge/version-3.5.0-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-3.6.0-blue.svg)](package.json)
 [![Electron](https://img.shields.io/badge/Electron-28.2.0-47848F.svg?logo=electron&logoColor=white)](https://electronjs.org/)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6.svg?logo=windows&logoColor=white)](https://microsoft.com)
 

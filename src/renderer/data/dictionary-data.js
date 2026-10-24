@@ -799,5 +799,255 @@ const dictionaryData = [
         syntaxEn: "SMALL(array, k)",
         exampleTr: "=KÜÇÜK(A2:A50; 1)",
         exampleEn: "=SMALL(A2:A50, 1)"
+    },
+    {
+        tr: "EĞİM",
+        en: "SLOPE",
+        category: "math",
+        desc: "Doğrusal regresyon analizinde veri noktaları arasındaki eğilim doğrusunun eğimini (m katsayısını) hesaplar. Talep tahmini, maliyet fonksiyonu ve trend kestirimlerinde temel istatistik fonksiyonudur.",
+        syntaxTr: "EĞİM(bilinen_y_ler; bilinen_x_ler)",
+        syntaxEn: "SLOPE(known_y's, known_x's)",
+        exampleTr: "=EĞİM(B2:B10; A2:A10)",
+        exampleEn: "=SLOPE(B2:B10, A2:A10)"
+    },
+    {
+        tr: "KESMENOKTASI",
+        en: "INTERCEPT",
+        category: "math",
+        desc: "Doğrusal regresyon doğrusunun y eksenini kestiği sabit değeri (b katsayısını) hesaplar. Sabit maliyet ve temel üretim seviyesi tespitinde kullanılır.",
+        syntaxTr: "KESMENOKTASI(bilinen_y_ler; bilinen_x_ler)",
+        syntaxEn: "INTERCEPT(known_y's, known_x's)",
+        exampleTr: "=KESMENOKTASI(B2:B10; A2:A10)",
+        exampleEn: "=INTERCEPT(B2:B10, A2:A10)"
+    },
+    {
+        tr: "TAHMİN",
+        en: "FORECAST",
+        category: "math",
+        desc: "Mevcut geçmiş değerler ve doğrusal regresyon modelini kullanarak gelecekteki belirli bir x değeri için tahmini y değerini hesaplar.",
+        syntaxTr: "TAHMİN(x; bilinen_y_ler; bilinen_x_ler)",
+        syntaxEn: "FORECAST(x, known_y's, known_x's)",
+        exampleTr: "=TAHMİN(11; B2:B10; A2:A10)",
+        exampleEn: "=FORECAST(11, B2:B10, A2:A10)"
+    },
+    {
+        tr: "EĞİLİM",
+        en: "TREND",
+        category: "math",
+        desc: "Doğrusal en küçük kareler yöntemiyle bir eğilim doğrusu boyunca değerleri döndürür. Zaman serisi talep tahminlerinde çoklu gelecek dönem projeksiyonu üretir.",
+        syntaxTr: "EĞİLİM(bilinen_y_ler; [bilinen_x_ler]; [yeni_x_ler]; [sabit])",
+        syntaxEn: "TREND(known_y's, [known_x's], [new_x's], [const])",
+        exampleTr: "=EĞİLİM(B2:B10; A2:A10; A11:A15)",
+        exampleEn: "=TREND(B2:B10, A2:A10, A11:A15)"
+    },
+    {
+        tr: "STANDART.SAPMA.P",
+        en: "STDEV.P",
+        category: "math",
+        desc: "Verilen tüm popülasyonu temsil eden veri kümesinin standart sapmasını hesaplar (N tabanlı).",
+        syntaxTr: "STANDART.SAPMA.P(sayı1; [sayı2]; ...)",
+        syntaxEn: "STDEV.P(number1, [number2], ...)",
+        exampleTr: "=STANDART.SAPMA.P(B2:B100)",
+        exampleEn: "=STDEV.P(B2:B100)"
+    },
+    {
+        tr: "VARYANS.S",
+        en: "VAR.S",
+        category: "math",
+        desc: "Bir örnekleme dayalı olarak varyansı tahmin eder (N-1 serbestlik dereceli). Proses varyasyon analizinde temel istatistiktir.",
+        syntaxTr: "VARYANS.S(sayı1; [sayı2]; ...)",
+        syntaxEn: "VAR.S(number1, [number2], ...)",
+        exampleTr: "=VARYANS.S(C2:C50)",
+        exampleEn: "=VAR.S(C2:C50)"
+    },
+    {
+        tr: "VARYANS.P",
+        en: "VAR.P",
+        category: "math",
+        desc: "Tüm popülasyonu temel alarak varyansı hesaplar (N serbestlik dereceli).",
+        syntaxTr: "VARYANS.P(sayı1; [sayı2]; ...)",
+        syntaxEn: "VAR.P(number1, [number2], ...)",
+        exampleTr: "=VARYANS.P(C2:C100)",
+        exampleEn: "=VAR.P(C2:C100)"
+    },
+    {
+        tr: "POISSON.DAĞ",
+        en: "POISSON.DIST",
+        category: "math",
+        desc: "Poisson olasılık dağılımını hesaplar. Belirli bir zaman aralığında arıza sayısı, müşteri varış sıklığı ve giriş kalite kabul örneklemesinde kullanılır.",
+        syntaxTr: "POISSON.DAĞ(x; ortalama; kümülatif)",
+        syntaxEn: "POISSON.DIST(x, mean, cumulative)",
+        exampleTr: "=POISSON.DAĞ(2; 1.5; DOĞRU)",
+        exampleEn: "=POISSON.DIST(2, 1.5, TRUE)"
+    },
+    {
+        tr: "BİNOM.DAĞ",
+        en: "BINOM.DIST",
+        category: "math",
+        desc: "Tek terimli binom dağılımı olasılığını döndürür. Kalite kontrol denetimlerinde parti içindeki hatalı ürün sayısı olasılıklarını hesaplar.",
+        syntaxTr: "BİNOM.DAĞ(başarı_sayısı; deneme_sayısı; başarı_olasılığı; kümülatif)",
+        syntaxEn: "BINOM.DIST(number_s, trials, probability_s, cumulative)",
+        exampleTr: "=BİNOM.DAĞ(3; 50; 0.05; DOĞRU)",
+        exampleEn: "=BINOM.DIST(3, 50, 0.05, TRUE)"
+    },
+    {
+        tr: "NORM.DAĞ",
+        en: "NORM.DIST",
+        category: "math",
+        desc: "Belirtilen ortalama ve standart sapma için Normal olasılık dağılımını (olasılık yoğunluğu veya kümülatif) hesaplar. Proses yetenek (Cp/Cpk) modellemelerinde esastır.",
+        syntaxTr: "NORM.DAĞ(x; ortalama; standart_sapma; kümülatif)",
+        syntaxEn: "NORM.DIST(x, mean, standard_dev, cumulative)",
+        exampleTr: "=NORM.DAĞ(10.2; 10.0; 0.15; DOĞRU)",
+        exampleEn: "=NORM.DIST(10.2, 10.0, 0.15, TRUE)"
+    },
+    {
+        tr: "NORM.S.DAĞ",
+        en: "NORM.S.DIST",
+        category: "math",
+        desc: "Standart Normal dağılımı (ortalaması 0 ve standart sapması 1) kümülatif fonksiyonunu döndürür. Z-skoruna karşılık gelen alan olasılığını verir.",
+        syntaxTr: "NORM.S.DAĞ(z; kümülatif)",
+        syntaxEn: "NORM.S.DIST(z, cumulative)",
+        exampleTr: "=NORM.S.DAĞ(1.96; DOĞRU)",
+        exampleEn: "=NORM.S.DIST(1.96, TRUE)"
+    },
+    {
+        tr: "NORM.TERS",
+        en: "NORM.INV",
+        category: "math",
+        desc: "Belirtilen ortalama ve standart sapma için Normal kümülatif dağılımının tersini hesaplar. Emniyet stoku ve tolerans limitleri belirlemede kullanılır.",
+        syntaxTr: "NORM.TERS(olasılık; ortalama; standart_sapma)",
+        syntaxEn: "NORM.INV(probability, mean, standard_dev)",
+        exampleTr: "=NORM.TERS(0.95; 100; 15)",
+        exampleEn: "=NORM.INV(0.95, 100, 15)"
+    },
+    {
+        tr: "YÜZDELİK.DİLİM.HARİÇ",
+        en: "PERCENTILE.EXC",
+        category: "math",
+        desc: "0 ile 1 arasındaki (uç noktalar hariç) k. yüzdelik dilim değerini döndürür. İstatistiksel kalite analizlerinde uç değer filtrelemede kullanılır.",
+        syntaxTr: "YÜZDELİK.DİLİM.HARİÇ(dizi; k)",
+        syntaxEn: "PERCENTILE.EXC(array, k)",
+        exampleTr: "=YÜZDELİK.DİLİM.HARİÇ(A2:A100; 0.9)",
+        exampleEn: "=PERCENTILE.EXC(A2:A100, 0.9)"
+    },
+    {
+        tr: "DEVRİK_DÖNÜŞÜM",
+        en: "TRANSPOSE",
+        category: "search",
+        desc: "Dikey hücre aralığını yatay, yatay hücre aralığını ise dikey konuma çevirir. Matris çarpımları ve tablo formatı düzenlemede dinamik dizi formülüdür.",
+        syntaxTr: "DEVRİK_DÖNÜŞÜM(dizi)",
+        syntaxEn: "TRANSPOSE(array)",
+        exampleTr: "=DEVRİK_DÖNÜŞÜM(A2:D2)",
+        exampleEn: "=TRANSPOSE(A2:D2)"
+    },
+    {
+        tr: "ELEMAN",
+        en: "CHOOSE",
+        category: "search",
+        desc: "Dizin numarasına göre değerler listesinden bir değer seçer. Senaryo analizleri ve dinamik aralık tanımlamalarında kullanılır.",
+        syntaxTr: "ELEMAN(dizin_sayısı; değer1; [değer2]; ...)",
+        syntaxEn: "CHOOSE(index_num, value1, [value2], ...)",
+        exampleTr: "=ELEMAN(2; \"Düşük\"; \"Orta\"; \"Yüksek\")",
+        exampleEn: "=CHOOSE(2, \"Low\", \"Medium\", \"High\")"
+    },
+    {
+        tr: "SATIR",
+        en: "ROW",
+        category: "search",
+        desc: "Bir başvurunun satır numarasını döndürür. Otomatik artan sıra numarası oluşturmada sıkça kullanılır.",
+        syntaxTr: "SATIR([başvuru])",
+        syntaxEn: "ROW([reference])",
+        exampleTr: "=SATIR(A5)",
+        exampleEn: "=ROW(A5)"
+    },
+    {
+        tr: "SÜTUN",
+        en: "COLUMN",
+        category: "search",
+        desc: "Belirtilen hücre başvurusunun sütun numarasını döndürür.",
+        syntaxTr: "SÜTUN([başvuru])",
+        syntaxEn: "COLUMN([reference])",
+        exampleTr: "=SÜTUN(C1)",
+        exampleEn: "=COLUMN(C1)"
+    },
+    {
+        tr: "SATIRSAY",
+        en: "ROWS",
+        category: "search",
+        desc: "Bir dizi veya başvurudaki toplam satır sayısını döndürür. Dinamik tablo boyutlandırmalarında kullanılır.",
+        syntaxTr: "SATIRSAY(dizi)",
+        syntaxEn: "ROWS(array)",
+        exampleTr: "=SATIRSAY(A2:D50)",
+        exampleEn: "=ROWS(A2:D50)"
+    },
+    {
+        tr: "SÜTUNSAY",
+        en: "COLUMNS",
+        category: "search",
+        desc: "Bir dizi veya başvurudaki toplam sütun sayısını döndürür.",
+        syntaxTr: "SÜTUNSAY(dizi)",
+        syntaxEn: "COLUMNS(array)",
+        exampleTr: "=SÜTUNSAY(A1:F1)",
+        exampleEn: "=COLUMNS(A1:F1)"
+    },
+    {
+        tr: "EHATALIYSA",
+        en: "ISERROR",
+        category: "logical",
+        desc: "Değerin herhangi bir hata (#N/A, #VALUE!, #REF!, #DIV/0!, #NUM!, #NAME?, #NULL!) olup olmadığını denetler ve DOĞRU ya da YANLIŞ döndürür.",
+        syntaxTr: "EHATALIYSA(değer)",
+        syntaxEn: "ISERROR(value)",
+        exampleTr: "=EHATALIYSA(A2/B2)",
+        exampleEn: "=ISERROR(A2/B2)"
+    },
+    {
+        tr: "ESAYIYSA",
+        en: "ISNUMBER",
+        category: "logical",
+        desc: "Hücre içeriğinin sayısal bir değer olup olmadığını denetler. Veri doğrulama ve temizleme filtrelerinde yaygın kullanılır.",
+        syntaxTr: "ESAYIYSA(değer)",
+        syntaxEn: "ISNUMBER(value)",
+        exampleTr: "=ESAYIYSA(A2)",
+        exampleEn: "=ISNUMBER(A2)"
+    },
+    {
+        tr: "EMETİNSE",
+        en: "ISTEXT",
+        category: "logical",
+        desc: "Hücre içeriğinin metin biçiminde olup olmadığını denetler.",
+        syntaxTr: "EMETİNSE(değer)",
+        syntaxEn: "ISTEXT(value)",
+        exampleTr: "=EMETİNSE(A2)",
+        exampleEn: "=ISTEXT(A2)"
+    },
+    {
+        tr: "EBOŞSA",
+        en: "ISBLANK",
+        category: "logical",
+        desc: "Hücrenin tamamen boş olup olmadığını denetler. Boş bırakılan zorunlu form alanlarını yakalamada kullanılır.",
+        syntaxTr: "EBOŞSA(değer)",
+        syntaxEn: "ISBLANK(value)",
+        exampleTr: "=EBOŞSA(A2)",
+        exampleEn: "=ISBLANK(A2)"
+    },
+    {
+        tr: "DOĞRU",
+        en: "TRUE",
+        category: "logical",
+        desc: "Mantıksal DOĞRU değerini döndürür. Mantık ve koşul karşılaştırmalarında doğrudan kullanılır.",
+        syntaxTr: "DOĞRU()",
+        syntaxEn: "TRUE()",
+        exampleTr: "=EĞER(A2>50; DOĞRU(); YANLIŞ())",
+        exampleEn: "=IF(A2>50, TRUE(), FALSE())"
+    },
+    {
+        tr: "YANLIŞ",
+        en: "FALSE",
+        category: "logical",
+        desc: "Mantıksal YANLIŞ değerini döndürür.",
+        syntaxTr: "YANLIŞ()",
+        syntaxEn: "FALSE()",
+        exampleTr: "=EĞER(A2<0; YANLIŞ(); DOĞRU())",
+        exampleEn: "=IF(A2<0, FALSE(), TRUE())"
     }
 ];

@@ -140,6 +140,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ['CarbonFootprint', () => typeof CarbonFootprint !== 'undefined' && CarbonFootprint.init()],
         ['AcceptanceSampling', () => typeof AcceptanceSampling !== 'undefined' && AcceptanceSampling.init()],
         ['MonteCarlo', () => typeof MonteCarlo !== 'undefined' && MonteCarlo.init()],
+        ['LineBalancing', () => typeof LineBalancing !== 'undefined' && LineBalancing.init()],
         ['License', () => typeof License !== 'undefined' && License.init()]
     ];
 
@@ -253,6 +254,7 @@ function initLangSwitch() {
         if (typeof KaizenA3 !== 'undefined' && KaizenA3.updateLanguage) KaizenA3.updateLanguage();
         if (typeof CarbonFootprint !== 'undefined' && CarbonFootprint.updateLanguage) CarbonFootprint.updateLanguage();
         if (typeof AcceptanceSampling !== 'undefined' && AcceptanceSampling.updateLanguage) AcceptanceSampling.updateLanguage();
+        if (typeof LineBalancing !== 'undefined' && LineBalancing.updateLanguage) LineBalancing.updateLanguage();
 
         updateUILanguage();
     });

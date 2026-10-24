@@ -112,8 +112,9 @@ check('ExcelJS Workbook oluşturma & formül desteği', () => {
 // 4. Dist / Build Verification
 console.log('\n--- 4. Derleme & Dağıtım Paketleri Bütünlüğü ---');
 const distDir = path.join(baseDir, 'dist');
-const portableExe = path.join(distDir, 'IE Excel Asistanı 3.5.0.exe');
-const setupExe = path.join(distDir, 'IE Excel Asistanı Setup 3.5.0.exe');
+const pkg = JSON.parse(fs.readFileSync(path.join(baseDir, 'package.json'), 'utf8'));
+const portableExe = path.join(distDir, `IE Excel Asistanı ${pkg.version}.exe`);
+const setupExe = path.join(distDir, `IE Excel Asistanı Setup ${pkg.version}.exe`);
 const unpackedExe = path.join(distDir, 'win-unpacked', 'IE Excel Asistanı.exe');
 
 check('Portable EXE mevcut ve boyutu geçerli (>50MB)', () => {
