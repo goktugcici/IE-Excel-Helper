@@ -8,6 +8,16 @@
 
 Excel'de formül yazma zahmetini ortadan kaldırır; 23'ten fazla analitik modül, gerçek zamanlı Canvas grafikleri, çift yönlü TR/EN formül çeviri motoru ve dinamik `.xlsx` rapor üretimi sunar.
 
+## 📸 Uygulama Tanıtımı & Canlı Arayüz
+
+![IE-Excel Pro Demo](docs/screenshots/ie_excel_demo.gif)
+
+| OEE & IE Hesaplayıcıları | Değer Akışı Haritalama (VSM) | Monte Carlo Risk Simülasyonu (10k İterasyon) |
+| :---: | :---: | :---: |
+| ![IE Calcs](docs/screenshots/ie_calcs.png) | ![VSM](docs/screenshots/ie_vsm.png) | ![Monte Carlo](docs/screenshots/ie_montecarlo.png) |
+
+---
+
 ---
 
 ## 🚀 Öne Çıkan Özellikler ve Modüller
@@ -79,10 +89,10 @@ Uygulamanın tüm matematik motorları ve dosya bütünlüğü kapsamlı testler
 
 ```bash
 # Birim Matematik ve Formül Testleri (109/109 PASS)
-node scratch/test-suite.js
+node tests/test-suite.js
 
 # Sistem Bütünlüğü ve Sözdizimi Testleri (67/67 PASS)
-node scratch/validate-all-system.js
+node tests/validate-all-system.js
 ```
 
 ---
