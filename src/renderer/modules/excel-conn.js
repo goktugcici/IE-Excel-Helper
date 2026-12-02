@@ -174,7 +174,10 @@ const ExcelConn = {
             if (sheetSelect) {
                 sheetSelect.innerHTML = '';
                 AppState.loadedExcelData.sheets.forEach((sheet, index) => {
-                    sheetSelect.insertAdjacentHTML('beforeend', `<option value="${index}">${sheet.name}</option>`);
+                    const opt = document.createElement('option');
+                    opt.value = String(index);
+                    opt.textContent = sheet.name;
+                    sheetSelect.appendChild(opt);
                 });
                 if (previousSheetIdx < AppState.loadedExcelData.sheets.length) {
                     sheetSelect.value = String(previousSheetIdx);
@@ -282,7 +285,9 @@ const ExcelConn = {
 
             for (let c = 0; c < colsCount; c++) {
                 const val = (rowData && rowData[c] !== undefined) ? rowData[c] : '';
-                tr.insertAdjacentHTML('beforeend', `<td>${val}</td>`);
+                const td = document.createElement('td');
+                td.textContent = String(val);
+                tr.appendChild(td);
             }
             table.appendChild(tr);
         }

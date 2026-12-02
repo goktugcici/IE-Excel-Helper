@@ -6,8 +6,13 @@ const os = require('os');
 const https = require('https');
 
 class LicenseManager {
-    constructor(store) {
+    constructor(store, options = {}) {
         this.store = store;
+        this.allowTestKeys = Boolean(
+            options.allowTestKeys ||
+            process.env.IE_ALLOW_TEST_LICENSE === '1' ||
+            process.env.NODE_ENV === 'test'
+        );
         this.ENCRYPTION_ALGORITHM = 'aes-256-cbc';
         this.OFFLINE_GRACE_DAYS = 14;
         this.CHECK_INTERVAL_DAYS = 7;
@@ -18,8 +23,10 @@ class LicenseManager {
 
     /**
      * Admin veya geliştirici test anahtarı mı?
+     * Yalnızca açıkça test/geliştirme modu etkinleştirildiğinde kabul edilir.
      */
     _isAdminKey(key) {
+        if (!this.allowTestKeys) return false;
         if (!key || typeof key !== 'string') return false;
         const upper = key.toUpperCase().trim();
         return upper.startsWith('IETEST-') || upper.startsWith('IEADMIN-');

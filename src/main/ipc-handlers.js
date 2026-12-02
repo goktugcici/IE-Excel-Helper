@@ -23,7 +23,11 @@ function registerIpcHandlers(ipcMain, windowProvider) {
     // shell handlers
     ipcMain.handle('shell:openExternal', async (event, url) => {
         try {
-            await shell.openExternal(url);
+            const parsed = new URL(String(url));
+            if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+                return { success: false, error: 'Unsupported URL protocol' };
+            }
+            await shell.openExternal(parsed.toString());
             return { success: true };
         } catch (e) {
             Logger.error('openExternal error', e);

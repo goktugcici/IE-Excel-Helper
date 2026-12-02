@@ -322,11 +322,12 @@ Aşağıdaki kurallara kesinlikle uy:
    - "confidence": 0.0 ile 1.0 arasında bir güven skoru.
 3. Formülleri yazarken en uygun, en modern ve en temiz yöntemi seç (varsa XLOOKUP / ÇAPRAZARA tercih et).`;
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
         const response = await fetch(url, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'x-goog-api-key': apiKey
             },
             body: JSON.stringify({
                 contents: [{

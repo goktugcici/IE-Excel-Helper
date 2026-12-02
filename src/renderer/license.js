@@ -38,8 +38,10 @@ const License = {
 
     /**
      * Admin veya geliştirici test anahtarı mı?
+     * Yalnızca açık test modunda (window.IE_ALLOW_TEST_LICENSE === true) geçerlidir.
      */
     _isAdminKey(key) {
+        if (typeof window === 'undefined' || window.IE_ALLOW_TEST_LICENSE !== true) return false;
         if (!key || typeof key !== 'string') return false;
         const upper = key.toUpperCase().trim();
         return upper.startsWith('IETEST-') || upper.startsWith('IEADMIN-');
@@ -310,26 +312,33 @@ const License = {
             let result;
             if (AppState.isDesktop && window.electronAPI && window.electronAPI.activateLicense) {
                 result = await window.electronAPI.activateLicense(key);
-                // Web fallback — test/admin modu
-                if (this._isAdminKey(key)) {
-                    result = { 
-                        success: true, 
-                        message: lang === 'TR' ? 'Admin / Test lisansı aktive edildi!' : 'Admin / Test license activated!' 
-                    };
-                    localStorage.setItem('ie-excel-license', JSON.stringify({ isPremium: true, key: key }));
-                } else {
-                    result = { 
-                        success: false, 
-                        message: lang === 'TR' ? 'Masaüstü uygulamasında aktive edilmelidir.' : 'Must be activated in the desktop application.' 
-                    };
-                }
+            } else if (this._isAdminKey(key)) {
+                result = { 
+                    success: true, 
+                    message: lang === 'TR' ? 'Admin / Test lisansı aktive edildi!' : 'Admin / Test license activated!' 
+                };
+                localStorage.setItem('ie-excel-license', JSON.stringify({ isPremium: true, key: key }));
+            } else {
+                result = { 
+                    success: false, 
+                    message: lang === 'TR' ? 'Masaüstü uygulamasında aktive edilmelidir.' : 'Must be activated in the desktop application.' 
+                };
             }
 
             statusMsg.classList.remove('hidden');
 
-            if (result.success) {
+            const setStatusText = (icon, msg) => {
+                statusMsg.textContent = '';
+                const iconEl = document.createElement('span');
+                iconEl.className = 'license-status-icon';
+                iconEl.textContent = icon;
+                statusMsg.appendChild(iconEl);
+                statusMsg.appendChild(document.createTextNode(` ${msg}`));
+            };
+
+            if (result && result.success) {
                 statusMsg.className = 'license-status-msg license-status-success';
-                statusMsg.innerHTML = `<span class="license-status-icon">✅</span> ${result.message}`;
+                setStatusText('✅', result.message);
 
                 // State güncelle
                 AppState.isPremium = true;
@@ -346,14 +355,14 @@ const License = {
                 }, 1500);
             } else {
                 statusMsg.className = 'license-status-msg license-status-error';
-                statusMsg.innerHTML = `<span class="license-status-icon">❌</span> ${result.message}`;
+                setStatusText('❌', (result && result.message) || 'Activation failed.');
             }
         } catch (e) {
             statusMsg.classList.remove('hidden');
             statusMsg.className = 'license-status-msg license-status-error';
-            statusMsg.innerHTML = lang === 'TR'
-                ? `<span class="license-status-icon">❌</span> Bağlantı hatası: ${e.message}`
-                : `<span class="license-status-icon">❌</span> Connection error: ${e.message}`;
+            statusMsg.textContent = lang === 'TR'
+                ? `❌ Bağlantı hatası: ${e.message}`
+                : `❌ Connection error: ${e.message}`;
         } finally {
             if (activateBtn) {
                 activateBtn.disabled = false;

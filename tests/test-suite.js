@@ -696,7 +696,10 @@ try {
             set: (key, val) => { mockStoreData[key] = val; },
             delete: (key) => { delete mockStoreData[key]; }
         };
-        const lm = new LicenseManager(mockStore);
+        const lmDefault = new LicenseManager(mockStore);
+        assert(lmDefault._isAdminKey('IETEST-LKEY-1234') === false && lmDefault._isAdminKey('IEADMIN-0001') === false, "LicenseManager: Varsayılan modda test/admin bypass kapalı");
+
+        const lm = new LicenseManager(mockStore, { allowTestKeys: true });
         
         const status1 = lm.getStatus();
         assert(status1.isPremium === false && status1.key === null, "LicenseManager: İlk durum premium değil ve key null");
